@@ -6,7 +6,7 @@ The Joomla design adapter as a plugin. It is the same adapter that ships built i
 
 - `adapter/joomla.json`: detection rules, the dev server, click-to-source mappings, styling and token sinks, promote targets and the production strip check.
 - `skills/joomla-design/SKILL.md`: the stack's edit rules, given to the agent for Design Mode edits.
-- `fixtures/joomla/`: the fixture `aotus plugin test` checks the adapter against.
+- `fixtures/joomla/fixture.json`: the fixture `aotus plugin test` checks the adapter against, with its project, rendered pages and production output inlined as text maps (the package carries no stack source files).
 
 ## Helpers
 

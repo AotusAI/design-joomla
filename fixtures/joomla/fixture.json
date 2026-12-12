@@ -14,5 +14,19 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "configuration.php": "<?php\nclass JConfig { public $debug = true; }\n",
+    "libraries/src/Version.php": "<?php\n",
+    "templates/acme/html/com_content/article/default.php": "<?php defined('_JEXEC') or die; ?>\n<article class=\"item-page\">\n  <h1 class=\"page-title\">Article layout override</h1>\n</article>\n",
+    "templates/acme/html/layouts/card.php": "<div class=\"card\">Card layout</div>\n",
+    "templates/acme/index.php": "<?php defined('_JEXEC') or die; ?>\n<body>\n  <header class=\"site-header\">Acme Joomla header</header>\n</body>\n",
+    "templates/acme/templateDetails.xml": "<extension type=\"template\" client=\"site\"><name>acme</name></extension>\n"
+  },
+  "production": {
+    "templates/acme/index.php": "<body><header class=\"site-header\">Acme Joomla header</header></body>\n"
+  },
+  "rendered": {
+    "index.html": "<body><header id=\"header\" class=\"site-header\">Acme Joomla header</header><article class=\"item-page\"><h1 id=\"title\" class=\"page-title\">Article layout override</h1></article></body>\n"
+  }
 }
