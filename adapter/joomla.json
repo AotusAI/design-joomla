@@ -1,0 +1,107 @@
+{
+  "id": "joomla",
+  "name": "Joomla",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "html-tailwind"
+  ],
+  "description": "Joomla 4 and 5 site templates and layout overrides.",
+  "detect": {
+    "files": [
+      "configuration.php",
+      "libraries/src/Version.php",
+      "templates/*/templateDetails.xml",
+      "media/templates/site/**"
+    ],
+    "requireFiles": [
+      "**/templateDetails.xml"
+    ],
+    "weights": {
+      "file": 0.3
+    },
+    "threshold": 0.6
+  },
+  "devServer": {
+    "command": "ddev start",
+    "url": "http://localhost",
+    "timeoutSec": 240,
+    "alternatives": [
+      {
+        "when": ".ddev/config.yaml",
+        "command": "ddev start"
+      },
+      {
+        "when": ".lando.yml",
+        "command": "lando start"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "templates/*/html/**/*.php",
+      "templates/*/html/layouts/**/*.php"
+    ],
+    "exclude": [],
+    "kind": "joomla-override"
+  },
+  "styling": [
+    {
+      "glob": "*.php",
+      "kind": "template-class"
+    },
+    {
+      "glob": "*.scss",
+      "kind": "scss"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "media/templates/site/cassiopeia/css/user.css"
+    }
+  ],
+  "stripCheck": {
+    "build": [],
+    "outputGlobs": [
+      "templates/**/*.php",
+      "media/templates/**/*.{css,js}"
+    ]
+  },
+  "promote": {
+    "routeFile": "html/com_content/article/{kebab}.php",
+    "indexFile": "index.php",
+    "componentFile": "html/layouts/{kebab}.php",
+    "assetDir": "images/",
+    "assetUrl": "/templates/{theme}/images/",
+    "fontDir": "fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "css/fonts.css",
+    "motion": "css",
+    "rules": "Paths are relative to the site template folder (templates/<name>). Write an alternative article layout and pick it in the menu item, or a JLayout in html/layouts used with LayoutHelper::render. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "administrator/**",
+      "message": "Joomla core is never edited."
+    },
+    {
+      "glob": "libraries/**",
+      "message": "Joomla core is never edited."
+    },
+    {
+      "glob": "components/**",
+      "message": "Override component layouts in the template html/ folder."
+    },
+    {
+      "glob": "modules/**",
+      "message": "Override module layouts in the template html/ folder."
+    }
+  ],
+  "editRulesFile": "skills/joomla-design/SKILL.md"
+}
